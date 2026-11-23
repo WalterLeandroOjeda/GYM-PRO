@@ -187,6 +187,10 @@
             <!-- Fila 2B: Pestañas Dinámicas de Bloques + Gestor de Bloques -->
             <div class="mt-2 flex items-center gap-1.5">
                 <div id="dynamic-tabs-bar" class="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar bg-[#181b22] p-1 rounded-2xl border border-white/5"></div>
+                <button onclick="openBlock2Modal()" aria-label="Bloque 2 Analítica y Progreso" title="Bloque 2: Analítica y Progreso" class="h-9 px-2.5 rounded-xl bg-limeaccent/15 hover:bg-limeaccent/25 border border-limeaccent/35 text-limeaccent flex items-center justify-center gap-1 shrink-0 transition-colors text-[10px] font-black uppercase">
+                    <i class="ph-bold ph-chart-line-up text-sm"></i>
+                    <span>B2</span>
+                </button>
                 <button onclick="openBlocksModal()" aria-label="Administrar bloques" class="w-9 h-9 rounded-xl bg-[#181b22] hover:bg-[#212530] border border-white/10 text-limeaccent flex items-center justify-center shrink-0 transition-colors">
                     <i class="ph-bold ph-sliders-horizontal text-base"></i>
                 </button>
@@ -215,21 +219,42 @@
         </div>
     </div>
 
-    <!-- BANNER SUGERENCIA DE SUBIR PESO -->
+    <!-- BANNER SUGERENCIA DE SUBIR PESO + EXPLICACION (i) -->
     <div id="progression-suggestion-banner" class="hidden max-w-lg w-full mx-auto px-3.5 pt-2.5">
-        <div class="bg-gradient-to-r from-amber-400/15 via-limeaccent/10 to-emerald-500/10 border border-amber-300/40 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center shrink-0">
-                    <i class="ph-bold ph-trend-up text-base"></i>
+        <div class="bg-gradient-to-r from-amber-400/15 via-limeaccent/10 to-emerald-500/10 border border-amber-300/40 rounded-2xl px-3.5 py-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-trend-up text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <p id="progression-badge-title" class="text-[10px] font-black uppercase tracking-wider text-amber-300">Progresión sugerida</p>
+                            <button type="button" onclick="toggleProgressionInfo()" aria-label="Explicación del criterio de progresión" title="Ver criterio de progresión" class="w-4 h-4 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-black flex items-center justify-center">
+                                i
+                            </button>
+                        </div>
+                        <p id="progression-suggestion-text" class="text-[11px] font-semibold text-slate-200 leading-snug mt-0.5"></p>
+                    </div>
                 </div>
-                <div class="min-w-0">
-                    <p class="text-[10px] font-black uppercase tracking-wider text-amber-300">Progresión sugerida</p>
-                    <p id="progression-suggestion-text" class="text-[11px] font-semibold text-slate-200 leading-snug mt-0.5"></p>
-                </div>
+                <button id="progression-apply-btn" class="hidden px-2.5 py-1.5 rounded-xl bg-limeaccent text-darkbg font-black text-[10px] uppercase tracking-wider shrink-0">
+                    +2.5 KG
+                </button>
             </div>
-            <button id="progression-apply-btn" class="px-2.5 py-1.5 rounded-xl bg-limeaccent text-darkbg font-black text-[10px] uppercase tracking-wider shrink-0">
-                +2.5 KG
-            </button>
+            <div id="progression-info-box" class="hidden text-[10px] text-slate-300 bg-black/35 border border-white/10 rounded-xl px-2.5 py-1.5 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- CRONOMETRO TOTAL DE SESION -->
+    <div class="max-w-lg w-full mx-auto px-3.5 pt-2">
+        <div class="bg-[#181b22] border border-white/10 rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <i class="ph-bold ph-stopwatch text-sky-300 text-base shrink-0"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Sesión total:</span>
+                <span id="session-elapsed-display" class="text-xs font-black font-mono text-white">00:00</span>
+                <span id="session-status-pill" class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-white/5 text-slate-400">LISTA</span>
+            </div>
+            <span id="session-kcal-chip" class="text-[10px] font-extrabold text-limeaccent shrink-0">~0 kcal</span>
         </div>
     </div>
 
@@ -458,14 +483,14 @@
                             <span class="text-[9px] font-bold text-slate-400">1° Ejercicio = nombre principal</span>
                         </div>
                         <input type="text" id="ex-combo-name" placeholder="Ej: Gemelos de Pie con Mancuernas" class="w-full bg-[#181b22] border border-white/10 focus:border-purple-400 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder-slate-500 outline-none">
-                        <div class="grid grid-cols-3 gap-2">
+                        <div class="grid grid-cols-4 gap-1.5">
                             <div>
                                 <label for="ex-combo-reps" class="block text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">Obj. 2° Ej.</label>
-                                <input type="text" id="ex-combo-reps" placeholder="12" class="w-full bg-[#181b22] border border-white/10 focus:border-purple-400 rounded-xl px-2 py-1.5 text-xs font-bold text-center text-white outline-none">
+                                <input type="text" id="ex-combo-reps" placeholder="12" class="w-full bg-[#181b22] border border-white/10 focus:border-purple-400 rounded-xl px-1.5 py-1.5 text-xs font-bold text-center text-white outline-none">
                             </div>
                             <div>
                                 <label for="ex-combo-unit" class="block text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">Medida 2°</label>
-                                <select id="ex-combo-unit" class="w-full bg-[#181b22] border border-white/10 rounded-xl px-1.5 py-1.5 text-[11px] font-black text-purple-300 outline-none">
+                                <select id="ex-combo-unit" class="w-full bg-[#181b22] border border-white/10 rounded-xl px-1 py-1.5 text-[10px] font-black text-purple-300 outline-none">
                                     <option value="reps">REPS</option>
                                     <option value="seg">SEG</option>
                                     <option value="min">MIN</option>
@@ -473,7 +498,17 @@
                             </div>
                             <div>
                                 <label for="ex-combo-weight" class="block text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">Peso 2° (kg)</label>
-                                <input type="number" id="ex-combo-weight" step="0.5" min="0" value="0" class="w-full bg-[#181b22] border border-white/10 focus:border-purple-400 rounded-xl px-2 py-1.5 text-xs font-bold text-center text-white outline-none">
+                                <input type="number" id="ex-combo-weight" step="0.5" min="0" value="0" class="w-full bg-[#181b22] border border-white/10 focus:border-purple-400 rounded-xl px-1.5 py-1.5 text-xs font-bold text-center text-white outline-none">
+                            </div>
+                            <div>
+                                <label for="ex-combo-rir" class="block text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">RIR 2°</label>
+                                <select id="ex-combo-rir" class="w-full bg-[#181b22] border border-amber-400/30 rounded-xl px-1 py-1.5 text-[10px] font-black text-amber-300 outline-none">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4+">4+</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -1246,6 +1281,166 @@
             }).join('');
         }
 
+        // =========================================================================
+        // CRONOMETRO DE SESION COMPLETA (INICIO A FIN)
+        // =========================================================================
+        let sessionClockInterval = null;
+        let progressionInfoOpen = false;
+
+        function ensureSessionClock(prof) {
+            if (!prof) return { startedAt: null, endedAt: null, elapsedSec: 0 };
+            if (!prof.sessionClock || typeof prof.sessionClock !== 'object') {
+                prof.sessionClock = { startedAt: null, endedAt: null, elapsedSec: 0 };
+            }
+            if (prof.sessionClock.date && prof.sessionClock.date !== getTodayStr()) {
+                prof.sessionClock = { startedAt: null, endedAt: null, elapsedSec: 0, date: getTodayStr() };
+            }
+            return prof.sessionClock;
+        }
+
+        function getSessionElapsedSeconds(prof) {
+            const clk = ensureSessionClock(prof);
+            const savedSec = parseInt(clk.elapsedSec, 10) || 0;
+            if (clk.startedAt && !clk.endedAt) {
+                const liveSec = Math.max(0, Math.floor((Date.now() - clk.startedAt) / 1000));
+                return savedSec + liveSec;
+            }
+            return savedSec;
+        }
+
+        function startSessionClockIfNeeded(prof) {
+            const clk = ensureSessionClock(prof);
+            clk.date = getTodayStr();
+            if (!clk.startedAt) {
+                clk.startedAt = Date.now();
+                clk.endedAt = null;
+            }
+            ensureSessionClockInterval();
+            updateSessionClockUI();
+        }
+
+        function finishSessionClockIfDayComplete(prof) {
+            const clk = ensureSessionClock(prof);
+            if (!prof || !Array.isArray(prof.exercises) || prof.exercises.length === 0) return;
+            let total = 0;
+            let doneOrSkipped = 0;
+            prof.exercises.forEach(ex => {
+                const sets = ex.sets || [];
+                total += sets.length;
+                if (ex.skipped) {
+                    doneOrSkipped += sets.length;
+                } else {
+                    doneOrSkipped += sets.filter(s => s.completed).length;
+                }
+            });
+            if (total > 0 && doneOrSkipped === total && clk.startedAt && !clk.endedAt) {
+                const liveSec = Math.max(0, Math.floor((Date.now() - clk.startedAt) / 1000));
+                clk.elapsedSec = (parseInt(clk.elapsedSec, 10) || 0) + liveSec;
+                clk.startedAt = null;
+                clk.endedAt = Date.now();
+                updateSessionClockUI();
+            }
+        }
+
+        function updateSessionClockUI() {
+            const prof = state && state.profiles ? state.profiles[state.activeProfile] : null;
+            const el = document.getElementById('session-elapsed-display');
+            const pill = document.getElementById('session-status-pill');
+            const kcalEl = document.getElementById('session-kcal-chip');
+            if (!el || !prof) return;
+
+            const clk = ensureSessionClock(prof);
+            const sec = getSessionElapsedSeconds(prof);
+            el.textContent = formatSeconds(sec);
+
+            if (pill) {
+                if (clk.startedAt && !clk.endedAt) {
+                    pill.textContent = 'EN CURSO';
+                    pill.className = 'text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-limeaccent/15 text-limeaccent';
+                } else if (clk.endedAt) {
+                    pill.textContent = 'FINALIZADA';
+                    pill.className = 'text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-300';
+                } else {
+                    pill.textContent = 'LISTA';
+                    pill.className = 'text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-white/5 text-slate-400';
+                }
+            }
+            if (kcalEl) {
+                kcalEl.textContent = `~${estimateWorkoutKcal(prof)} kcal`;
+            }
+        }
+
+        function ensureSessionClockInterval() {
+            if (sessionClockInterval !== null) return;
+            sessionClockInterval = window.setInterval(() => {
+                updateSessionClockUI();
+            }, 1000);
+        }
+
+        // =========================================================================
+        // CARDIO SIN AUTO-DESCANSO POR DEFECTO + SALTAR EJERCICIO EN GRISECITO
+        // =========================================================================
+        function isCardioStation(ex) {
+            if (!ex) return false;
+            const cat = String(ex.category || '').toLowerCase();
+            const tag = String(ex.tag || '').toUpperCase();
+            return cat.includes('cardio') || tag === 'CARDIO';
+        }
+
+        function shouldAutoRestForStation(ex) {
+            if (!state.autoRest) return false;
+            if (isCardioStation(ex)) return false;
+            return true;
+        }
+
+        function toggleSkipExercise(exId) {
+            const prof = ensureUserProfileShape(state.profiles[state.activeProfile], state.activeProfile);
+            const ex = (prof.exercises || []).find(e => e.id === exId);
+            if (!ex) return;
+            ex.skipped = !ex.skipped;
+            if (ex.skipped) {
+                startSessionClockIfNeeded(prof);
+                finishSessionClockIfDayComplete(prof);
+            } else {
+                const clk = ensureSessionClock(prof);
+                if (clk.endedAt) {
+                    clk.endedAt = null;
+                    clk.startedAt = Date.now();
+                    ensureSessionClockInterval();
+                }
+            }
+            saveState();
+            renderAll();
+            showToast(ex.skipped
+                ? `"${ex.name}" marcado como saltado (grisecito). Tocá o cargá un dato para reactivarlo.`
+                : `"${ex.name}" reactivado`);
+        }
+
+        function reactivateIfSkipped(ex) {
+            if (!ex || !ex.skipped) return false;
+            ex.skipped = false;
+            const prof = state.profiles[state.activeProfile];
+            const clk = ensureSessionClock(prof);
+            if (clk.endedAt) {
+                clk.endedAt = null;
+                clk.startedAt = Date.now();
+                ensureSessionClockInterval();
+            }
+            saveState();
+            renderAll();
+            showToast(`"${ex.name}" reactivado automáticamente`);
+            return true;
+        }
+
+        // =========================================================================
+        // AUTOCARGA INTELIGENTE + EXPLICACION (i)
+        // =========================================================================
+        function toggleProgressionInfo() {
+            progressionInfoOpen = !progressionInfoOpen;
+            const box = document.getElementById('progression-info-box');
+            if (box) box.classList.toggle('hidden', !progressionInfoOpen);
+        }
+
         function evaluateProgressionSuggestion(prof, currentEx) {
             if (!prof || !currentEx || !Array.isArray(prof.history)) return null;
             const unit = normalizeUnit(currentEx.unit);
@@ -1262,10 +1457,11 @@
             const targetNum = parseFloat(String(currentEx.targetReps || '0').replace(',', '.')) || 0;
             if (targetNum <= 0) return null;
 
-            const metTarget = sessionRecords.every(r => {
+            const repsDropped = sessionRecords.some(r => {
                 const rNum = parseFloat(String(r.reps || '0').replace(',', '.')) || 0;
-                return rNum >= targetNum;
+                return rNum < targetNum;
             });
+
             const rirValues = sessionRecords.map(r => {
                 const raw = String(r.rir || '2').replace('+', '');
                 return parseFloat(raw);
@@ -1279,20 +1475,39 @@
             const curActiveSet = currentEx.sets[activeSetIndex] || currentEx.sets[0];
             const curWeight = curActiveSet ? (parseFloat(curActiveSet.weight) || 0) : 0;
 
-            if (metTarget && avgRir >= 2 && curWeight <= prevWeight && prevWeight >= 0) {
-                const nextWeight = Math.round((prevWeight + 2.5) * 10) / 10;
+            if (repsDropped) {
                 return {
-                    nextWeight,
-                    message: `En "${currentEx.name}" (${latestDate}) cumpliste el objetivo con margen (RIR ~${Math.round(avgRir * 10) / 10}). Podés subir a ${nextWeight} kg.`
+                    canIncrease: false,
+                    badgeTitle: 'Carga mantenida',
+                    message: `En "${currentEx.name}" (${latestDate}) bajaron repeticiones respecto al objetivo (${targetNum}). No se sugiere subir peso.`,
+                    explain: `Criterio: si caen las repeticiones por debajo del objetivo (${targetNum}), priorizamos consolidar repeticiones y técnica antes de sumar kilos.`
                 };
             }
-            return null;
+
+            if (avgRir >= 2 && curWeight <= prevWeight) {
+                const nextWeight = Math.round((prevWeight + 2.5) * 10) / 10;
+                return {
+                    canIncrease: true,
+                    nextWeight,
+                    badgeTitle: 'Progresión sugerida',
+                    message: `En "${currentEx.name}" (${latestDate}) cumpliste el objetivo con margen (RIR ~${Math.round(avgRir * 10) / 10}). Podés subir a ${nextWeight} kg.`,
+                    explain: `Criterio: cumpliste el objetivo (${targetNum}) en todas las series de la última sesión con RIR promedio >= 2, por lo que se sugiere +2.5 kg.`
+                };
+            }
+
+            return {
+                canIncrease: false,
+                badgeTitle: 'Esfuerzo ajustado',
+                message: `En "${currentEx.name}" (${latestDate}) cumpliste el objetivo con RIR cercano al límite (~${Math.round(avgRir * 10) / 10}). Mantené carga actual.`,
+                explain: `Criterio: aunque alcanzaste el objetivo, el RIR fue ajustado (< 2), así que conviene sostener el peso actual hasta ganar mayor margen.`
+            };
         }
 
         function applySuggestedWeightIncrease(targetWeight) {
             const list = getCurrentExercises();
             const ex = list[activeStationIndex];
             if (!ex || !ex.sets[activeSetIndex]) return;
+            reactivateIfSkipped(ex);
             ex.sets[activeSetIndex].weight = targetWeight;
             saveState();
             renderAll();
@@ -2677,6 +2892,7 @@
                 if (prof && Array.isArray(prof.exercises)) {
                     prof.exercises.forEach(ex => {
                         if (Array.isArray(ex.sets)) {
+                            ex.skipped = false;
                             ex.sets.forEach(s => {
                                 s.completed = false;
                             });
@@ -2897,12 +3113,16 @@
             }).join('');
 
             let totalSetsAll = 0;
-            let completedSetsAll = 0;
+            let completedOrSkippedSetsAll = 0;
             profileData.exercises.forEach(ex => {
                 totalSetsAll += ex.sets.length;
-                completedSetsAll += ex.sets.filter(s => s.completed).length;
+                if (ex.skipped) {
+                    completedOrSkippedSetsAll += ex.sets.length;
+                } else {
+                    completedOrSkippedSetsAll += ex.sets.filter(s => s.completed).length;
+                }
             });
-            const pctRoutine = totalSetsAll > 0 ? Math.round((completedSetsAll / totalSetsAll) * 100) : 0;
+            const pctRoutine = totalSetsAll > 0 ? Math.round((completedOrSkippedSetsAll / totalSetsAll) * 100) : 0;
             document.getElementById('top-progress-bar').style.width = `${pctRoutine}%`;
             const isLocked = ensureRoutineLockedFlag(profileData);
             const lockBtn = document.getElementById('btn-routine-lock');
@@ -2914,16 +3134,19 @@
                     : 'w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-limeaccent/15 hover:bg-limeaccent/25 border border-limeaccent/40 text-limeaccent flex items-center justify-center transition-colors';
             }
 
-            const isDayDone = totalSetsAll > 0 && completedSetsAll === totalSetsAll;
+            const isDayDone = totalSetsAll > 0 && completedOrSkippedSetsAll === totalSetsAll;
             const doneBanner = document.getElementById('day-completed-banner');
             const doneSub = document.getElementById('day-completed-sub');
             if (doneBanner) {
                 doneBanner.classList.toggle('hidden', !isDayDone);
                 if (isDayDone && doneSub) {
                     const kcalEst = estimateWorkoutKcal(profileData);
-                    doneSub.innerHTML = `Todas las series marcadas • <span class="text-limeaccent font-extrabold">~${kcalEst} kcal consumidas</span>`;
+                    const totalSec = getSessionElapsedSeconds(profileData);
+                    doneSub.innerHTML = `Completado en <span class="text-white font-extrabold">${formatSeconds(totalSec)}</span> • <span class="text-limeaccent font-extrabold">~${kcalEst} kcal consumidas</span>`;
                 }
             }
+
+            updateSessionClockUI();
 
             const carousel = document.getElementById('station-carousel');
             const dayLabel = getTodayLabel();
@@ -2947,34 +3170,54 @@
 
             carousel.innerHTML = exercises.map((ex, idx) => {
                 const isActive = idx === activeStationIndex;
-                const allDone = ex.sets.length > 0 && ex.sets.every(s => s.completed);
+                const allDone = !ex.skipped && ex.sets.length > 0 && ex.sets.every(s => s.completed);
                 const comboBadge = isCombinedExercise(ex) ? ' 2X' : '';
                 return `
                     <button onclick="selectStation(${idx})" class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-extrabold transition-all border ${
-                        isActive
-                            ? 'bg-purple-500/20 border-purple-400/70 text-white shadow-sm'
-                            : allDone
-                                ? 'bg-limeaccent/10 border-limeaccent/30 text-limeaccent'
-                                : 'bg-[#181b22] border-white/10 text-slate-400 hover:text-white'
+                        ex.skipped
+                            ? 'bg-slate-800/70 border-white/10 text-slate-500 opacity-65'
+                            : isActive
+                                ? 'bg-purple-500/20 border-purple-400/70 text-white shadow-sm'
+                                : allDone
+                                    ? 'bg-limeaccent/10 border-limeaccent/30 text-limeaccent'
+                                    : 'bg-[#181b22] border-white/10 text-slate-400 hover:text-white'
                     }">
                         <span class="w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center ${
-                            isActive ? 'bg-purple-400 text-darkbg' : allDone ? 'bg-limeaccent text-darkbg' : 'bg-white/10 text-slate-300'
-                        }">${allDone ? '✓' : idx + 1}</span>
+                            ex.skipped
+                                ? 'bg-slate-700 text-slate-400'
+                                : isActive
+                                    ? 'bg-purple-400 text-darkbg'
+                                    : allDone
+                                        ? 'bg-limeaccent text-darkbg'
+                                        : 'bg-white/10 text-slate-300'
+                        }">${ex.skipped ? '–' : allDone ? '✓' : idx + 1}</span>
                         <span class="max-w-[140px] truncate uppercase">${escapeHtml(ex.name)}${comboBadge}</span>
                     </button>
                 `;
             }).join('');
 
             const progBanner = document.getElementById('progression-suggestion-banner');
+            const progTitle = document.getElementById('progression-badge-title');
             const progText = document.getElementById('progression-suggestion-text');
             const progBtn = document.getElementById('progression-apply-btn');
+            const progInfoBox = document.getElementById('progression-info-box');
             if (progBanner && progText && progBtn) {
                 const suggestion = evaluateProgressionSuggestion(profileData, currentEx);
                 if (suggestion) {
                     progBanner.classList.remove('hidden');
+                    if (progTitle) progTitle.textContent = suggestion.badgeTitle;
                     progText.textContent = suggestion.message;
-                    progBtn.textContent = `${suggestion.nextWeight} KG`;
-                    progBtn.onclick = () => applySuggestedWeightIncrease(suggestion.nextWeight);
+                    if (progInfoBox) {
+                        progInfoBox.textContent = suggestion.explain;
+                        progInfoBox.classList.toggle('hidden', !progressionInfoOpen);
+                    }
+                    if (suggestion.canIncrease) {
+                        progBtn.classList.remove('hidden');
+                        progBtn.textContent = `${suggestion.nextWeight} KG`;
+                        progBtn.onclick = () => applySuggestedWeightIncrease(suggestion.nextWeight);
+                    } else {
+                        progBtn.classList.add('hidden');
+                    }
                 } else {
                     progBanner.classList.add('hidden');
                 }
@@ -2987,7 +3230,7 @@
             document.getElementById('footer-set-indicator').textContent = `SERIE ${currentSetNum}/${currentEx.sets.length}`;
 
             const mainBtn = document.getElementById('btn-complete-main');
-            if (completedCount === currentEx.sets.length && currentEx.sets.length > 0) {
+            if (currentEx.skipped || (completedCount === currentEx.sets.length && currentEx.sets.length > 0)) {
                 mainBtn.innerHTML = `<span>SIGUIENTE</span><i class="ph-bold ph-arrow-right text-lg"></i>`;
             } else {
                 mainBtn.innerHTML = `<span>COMPLETAR</span><i class="ph-bold ph-checks text-lg"></i>`;
@@ -3037,9 +3280,11 @@
             const canMoveUp = activeStationIndex > 0;
             const canMoveDown = activeStationIndex < getCurrentExercises().length - 1;
             const muscleChipsList = parseMuscleTags(ex.muscle, ex.muscleGroups);
+            const isSkipped = Boolean(ex.skipped);
+            const autoRestActive = shouldAutoRestForStation(ex);
 
             container.innerHTML = `
-                <section class="bg-[#181b22] border border-white/10 rounded-3xl overflow-hidden shadow-xl">
+                <section class="bg-[#181b22] border ${isSkipped ? 'border-white/5 opacity-55 grayscale' : 'border-white/10'} rounded-3xl overflow-hidden shadow-xl transition-all">
                     <div class="relative bg-gradient-to-br from-[#212530] via-[#181b22] to-[#0f1115] border-b border-white/5">
                         ${showVideo && embedUrl ? `
                             <div class="aspect-video w-full bg-black">
@@ -3112,7 +3357,8 @@
                                 <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${tagStyle}">
                                     ${escapeHtml(ex.tag)}
                                 </span>
-                                ${isCombo ? '<span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-purple-500/20 text-purple-200 border-purple-400/40">COMBINADO 2X • DESCANSO AL FINAL</span>' : ''}
+                                ${isSkipped ? '<span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-slate-700/60 text-slate-300 border-white/15">SALTADO (GRIS)</span>' : ''}
+                                ${isCombo ? '<span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-purple-500/20 text-purple-200 border-purple-400/40">COMBINADO 2X</span>' : ''}
                             </div>
                             <div class="flex items-center gap-1 flex-wrap">
                                 ${muscleChipsList.map(mg => `
@@ -3127,17 +3373,21 @@
                             <h2 class="text-lg font-black text-white leading-tight min-w-0 flex-1">
                                 "${escapeHtml(ex.name)}"
                             </h2>
-                            <button onclick="handleDeleteStationClick('${ex.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 text-[10px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1 transition-colors">
-                                <i class="ph-bold ph-trash text-xs"></i>
-                                <span>Quitar</span>
+                            <button type="button" onclick="toggleSkipExercise('${ex.id}')" class="px-2.5 py-1 rounded-xl border text-[10px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1 transition-colors ${
+                                isSkipped
+                                    ? 'bg-limeaccent/15 border-limeaccent/40 text-limeaccent'
+                                    : 'bg-white/5 hover:bg-white/10 border-white/15 text-slate-300'
+                            }">
+                                <i class="ph-bold ${isSkipped ? 'ph-arrow-counter-clockwise' : 'ph-skip-forward'} text-xs"></i>
+                                <span>${isSkipped ? 'Reactivar' : 'Saltar'}</span>
                             </button>
                         </div>
 
                         ${isCombo && comboB ? `
                             <div class="mt-2.5 bg-purple-500/10 border border-purple-400/30 rounded-2xl p-2.5 space-y-1">
-                                <p class="text-[10px] font-black uppercase tracking-wider text-purple-200">Cadena antes de descansar (${ex.restSeconds || 90}s):</p>
-                                <p class="text-xs font-extrabold text-white">1° A: ${escapeHtml(ex.name)} <span class="text-limeaccent">(${escapeHtml(activeSet.reps)} ${formatUnitLabel(activeSet.unit || ex.unit, false)} • ${activeSet.weight} kg)</span></p>
-                                <p class="text-xs font-extrabold text-purple-200">2° B: ${escapeHtml(comboB.name)} <span class="text-white">(${escapeHtml(activeSet.comboBReps || comboB.targetReps || ex.targetReps)} ${formatUnitLabel(activeSet.comboBUnit || comboB.unit || ex.unit, false)} • ${activeSet.comboBWeight !== undefined ? activeSet.comboBWeight : (comboB.weight || 0)} kg)</span></p>
+                                <p class="text-[10px] font-black uppercase tracking-wider text-purple-200">Secuencia combinada (${isCardioStation(ex) ? 'Sin auto-descanso' : `Descanso ${ex.restSeconds || 90}s al cerrar ronda`}):</p>
+                                <p class="text-xs font-extrabold text-white">• ${escapeHtml(ex.name)}: <span class="text-limeaccent">${escapeHtml(activeSet.reps)} ${formatUnitLabel(activeSet.unit || ex.unit, false)} • ${activeSet.weight} kg</span> • <span class="text-amber-300">RIR ${escapeHtml(activeSet.rir || '2')}</span></p>
+                                <p class="text-xs font-extrabold text-purple-200">• ${escapeHtml(comboB.name)}: <span class="text-white">${escapeHtml(activeSet.comboBReps || comboB.targetReps || ex.targetReps)} ${formatUnitLabel(activeSet.comboBUnit || comboB.unit || ex.unit, false)} • ${activeSet.comboBWeight !== undefined ? activeSet.comboBWeight : (comboB.weight || 0)} kg</span> • <span class="text-amber-300">RIR ${escapeHtml(activeSet.comboBRir || comboB.rir || activeSet.rir || '2')}</span></p>
                             </div>
                         ` : ''}
 
@@ -3157,7 +3407,7 @@
                     </div>
                 </section>
 
-                <section class="grid grid-cols-2 gap-2.5">
+                <section class="grid grid-cols-2 gap-2.5 ${isSkipped ? 'opacity-55 grayscale' : ''}">
                     <div class="bg-[#181b22] border border-white/10 rounded-2xl p-3.5 flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">OBJETIVO</span>
@@ -3192,16 +3442,19 @@
                                 </button>
                             </div>
                         </div>
+                        <p class="mt-1.5 text-[10px] font-semibold text-slate-500 truncate">
+                            ${lastRec ? `ultimo peso: ${lastRec.weight} kg × ${escapeHtml(lastRec.reps)}` : 'ultimo peso: sin registro'}
+                        </p>
                     </div>
                 </section>
 
-                <div class="bg-[#181b22] border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="bg-[#181b22] border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 ${isSkipped ? 'opacity-55 grayscale' : ''}">
                     <div class="flex items-center gap-2 min-w-0">
-                        <i class="ph-fill ph-flame text-amber-400 text-base shrink-0"></i>
-                        <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-300 truncate">
+                        <i class="ph-fill ph-flame text-amber-400/75 text-base shrink-0"></i>
+                        <span class="text-[11px] font-bold uppercase tracking-wide text-slate-400 truncate">
                             ${lastRec
-                                ? `ÚLTIMA: <span class="text-white">${lastRec.weight} KG × ${escapeHtml(lastRec.reps)}</span> <span class="text-limeaccent">(RIR ${escapeHtml(lastRec.rir)})</span>`
-                                : 'SIN REGISTRO PREVIO'}
+                                ? `ÚLTIMO (REF): <span class="text-slate-300">${lastRec.weight} KG × ${escapeHtml(lastRec.reps)}</span> <span class="text-limeaccent/80">(RIR ${escapeHtml(lastRec.rir)})</span>`
+                                : 'ÚLTIMO (REF): SIN REGISTRO PREVIO'}
                         </span>
                     </div>
                     <button onclick="openCalendarModal()" class="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/30 text-sky-300 text-[10px] font-black uppercase tracking-wider shrink-0">
@@ -3209,7 +3462,7 @@
                     </button>
                 </div>
 
-                <section class="bg-[#181b22] border border-white/10 rounded-3xl p-4 shadow-xl">
+                <section class="bg-[#181b22] border ${isSkipped ? 'border-white/5 opacity-55 grayscale' : 'border-white/10'} rounded-3xl p-4 shadow-xl transition-all">
                     <div class="flex items-center justify-between pb-3 border-b border-white/5">
                         <div class="flex items-center gap-2">
                             <i class="ph-bold ph-check-circle text-limeaccent text-base"></i>
@@ -3219,9 +3472,11 @@
                         </div>
 
                         <label class="flex items-center gap-2 cursor-pointer select-none">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">AUTO DESCANSO</span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                                ${isCardioStation(ex) ? 'SIN AUTO-DESCANSO (CARDIO)' : 'AUTO DESCANSO'}
+                            </span>
                             <div class="relative inline-block w-9 h-5 align-middle">
-                                <input type="checkbox" onchange="toggleAutoRest(this.checked)" ${state.autoRest ? 'checked' : ''} class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-2 border-slate-600 appearance-none cursor-pointer top-0.5 left-0.5 transition-all duration-200"/>
+                                <input type="checkbox" onchange="toggleAutoRest(this.checked)" ${autoRestActive ? 'checked' : ''} class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-2 border-slate-600 appearance-none cursor-pointer top-0.5 left-0.5 transition-all duration-200"/>
                                 <span class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-700 cursor-pointer transition-colors"></span>
                             </div>
                         </label>
@@ -3240,42 +3495,33 @@
                             }">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2 min-w-0">
-                                        <span class="text-xs font-black ${isSelected || set.completed ? 'text-limeaccent' : 'text-slate-400'}">${isCombo ? 'R' : 'S'}${sIdx + 1}</span>
-                                        <div class="flex items-center gap-1 bg-black/40 px-2 py-1 rounded-lg border border-white/5" onclick="event.stopPropagation()">
-                                            <input type="text" value="${escapeHtml(set.reps)}" onchange="updateSetReps(${sIdx}, this.value)" aria-label="Valor serie ${sIdx + 1}" class="w-8 bg-transparent text-center text-xs font-extrabold text-white outline-none">
-                                            <select onchange="updateSetUnit(${sIdx}, this.value)" aria-label="Unidad serie ${sIdx + 1}" class="bg-transparent text-[10px] text-limeaccent font-extrabold outline-none cursor-pointer">
-                                                <option value="reps" ${normalizeUnit(set.unit || ex.unit) === 'reps' ? 'selected' : ''}>reps</option>
-                                                <option value="seg" ${normalizeUnit(set.unit || ex.unit) === 'seg' ? 'selected' : ''}>seg</option>
-                                                <option value="min" ${normalizeUnit(set.unit || ex.unit) === 'min' ? 'selected' : ''}>min</option>
-                                            </select>
-                                        </div>
+                                        <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-white/5 ${isSelected || set.completed ? 'text-limeaccent' : 'text-slate-400'}">${isCombo ? `R${sIdx + 1}` : `S${sIdx + 1}`}</span>
+                                        <span class="text-[11px] font-black text-white truncate">${escapeHtml(ex.name)}</span>
                                     </div>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                        ${set.completed ? 'Completada' : isSelected ? 'Ronda activa' : 'Pendiente'}
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+                                        ${set.completed ? 'Completada' : isSelected ? 'Activa' : 'Pendiente'}
                                     </span>
                                 </div>
 
-                                ${isCombo && comboB ? `
-                                    <div class="flex items-center justify-between gap-2 bg-purple-500/10 border border-purple-400/20 rounded-xl px-2.5 py-1.5" onclick="event.stopPropagation()">
-                                        <span class="text-[10px] font-black text-purple-200 truncate flex-1">+ ${escapeHtml(comboB.name)}</span>
-                                        <div class="flex items-center gap-1 shrink-0">
-                                            <input type="text" value="${escapeHtml(set.comboBReps || comboB.targetReps || ex.targetReps)}" onchange="updateComboSetBReps(${sIdx}, this.value)" class="w-8 bg-black/50 border border-white/10 rounded px-1 py-0.5 text-[11px] font-extrabold text-center text-white outline-none">
-                                            <span class="text-[9px] font-bold text-purple-300">${formatUnitLabel(set.comboBUnit || comboB.unit || ex.unit, false)}</span>
-                                            <input type="number" step="0.5" min="0" value="${set.comboBWeight !== undefined ? set.comboBWeight : (comboB.weight || 0)}" onchange="updateComboSetBWeight(${sIdx}, this.value)" class="w-12 bg-black/50 border border-white/10 rounded px-1 py-0.5 text-[11px] font-black text-center text-purple-200 outline-none">
-                                            <span class="text-[9px] font-bold text-slate-400">kg</span>
-                                        </div>
+                                <div class="flex items-center justify-between gap-2 flex-wrap" onclick="event.stopPropagation()">
+                                    <div class="flex items-center gap-1 bg-black/40 px-2 py-1 rounded-lg border border-white/5">
+                                        <input type="text" value="${escapeHtml(set.reps)}" onfocus="reactivateIfSkipped(getCurrentExercises()[activeStationIndex])" onchange="updateSetReps(${sIdx}, this.value)" aria-label="Objetivo ${escapeHtml(ex.name)}" class="w-9 bg-transparent text-center text-xs font-extrabold text-white outline-none">
+                                        <select onchange="updateSetUnit(${sIdx}, this.value)" class="bg-transparent text-[10px] text-limeaccent font-extrabold outline-none cursor-pointer">
+                                            <option value="reps" ${normalizeUnit(set.unit || ex.unit) === 'reps' ? 'selected' : ''}>reps</option>
+                                            <option value="seg" ${normalizeUnit(set.unit || ex.unit) === 'seg' ? 'selected' : ''}>seg</option>
+                                            <option value="min" ${normalizeUnit(set.unit || ex.unit) === 'min' ? 'selected' : ''}>min</option>
+                                        </select>
                                     </div>
-                                ` : ''}
 
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5 flex-wrap" onclick="event.stopPropagation()">
-                                        <div class="flex items-center gap-1 bg-black/50 px-1.5 py-1 rounded-xl border border-white/10">
-                                            <button onclick="adjustSetWeight(${sIdx}, -2.5)" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 font-black text-sm flex items-center justify-center">-</button>
-                                            <span class="min-w-[48px] text-center text-xs font-black text-white">${set.weight} <span class="text-[9px] text-slate-400">KG</span></span>
-                                            <button onclick="adjustSetWeight(${sIdx}, 2.5)" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 font-black text-sm flex items-center justify-center">+</button>
-                                        </div>
+                                    <div class="flex items-center gap-1 bg-black/50 px-1.5 py-1 rounded-xl border border-white/10">
+                                        <button onclick="adjustSetWeight(${sIdx}, -2.5)" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 font-black text-sm flex items-center justify-center">-</button>
+                                        <span class="min-w-[48px] text-center text-xs font-black text-white">${set.weight} <span class="text-[9px] text-slate-400">KG</span></span>
+                                        <button onclick="adjustSetWeight(${sIdx}, 2.5)" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 font-black text-sm flex items-center justify-center">+</button>
+                                    </div>
 
-                                        <select onchange="updateSetRir(${sIdx}, this.value)" aria-label="RIR serie ${sIdx + 1}" class="h-8 px-2 rounded-xl bg-black/50 border border-amber-400/30 text-[11px] font-black text-amber-300 outline-none">
+                                    <div class="flex items-center gap-1">
+                                        ${isCombo ? `<span class="text-[9px] font-black uppercase text-limeaccent/80 hidden sm:inline">1°</span>` : ''}
+                                        <select onchange="updateSetRir(${sIdx}, this.value)" aria-label="RIR ejercicio principal" class="h-8 px-2 rounded-xl bg-black/50 border border-amber-400/30 text-[11px] font-black text-amber-300 outline-none">
                                             <option value="0" ${set.rir === '0' ? 'selected' : ''}>RIR 0</option>
                                             <option value="1" ${set.rir === '1' ? 'selected' : ''}>RIR 1</option>
                                             <option value="2" ${set.rir === '2' ? 'selected' : ''}>RIR 2</option>
@@ -3284,7 +3530,7 @@
                                         </select>
                                     </div>
 
-                                    <button onclick="event.stopPropagation(); toggleSetCompleted(${sIdx})" aria-label="Completar serie ${sIdx + 1}" class="w-8 h-8 rounded-full font-black text-xs flex items-center justify-center shrink-0 transition-all active:scale-90 border ${
+                                    <button onclick="event.stopPropagation(); toggleSetCompleted(${sIdx})" class="w-8 h-8 rounded-full font-black text-xs flex items-center justify-center shrink-0 transition-all active:scale-90 border ${
                                         set.completed
                                             ? 'bg-limeaccent border-limeaccent text-darkbg shadow-md shadow-limeaccent/30'
                                             : isSelected
@@ -3294,6 +3540,24 @@
                                         ${set.completed ? '<i class="ph-bold ph-check text-sm"></i>' : (sIdx + 1)}
                                     </button>
                                 </div>
+
+                                ${isCombo && comboB ? `
+                                    <div class="pt-2 border-t border-purple-400/20 flex items-center justify-between gap-1.5 flex-wrap bg-purple-500/10 rounded-xl px-2.5 py-2" onclick="event.stopPropagation()">
+                                        <span class="text-[11px] font-black text-purple-200 truncate min-w-[95px] flex-1">${escapeHtml(comboB.name)}</span>
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            <input type="text" value="${escapeHtml(set.comboBReps || comboB.targetReps || ex.targetReps)}" onfocus="reactivateIfSkipped(getCurrentExercises()[activeStationIndex])" onchange="updateComboSetBReps(${sIdx}, this.value)" class="w-8 bg-black/50 border border-white/10 rounded-lg px-1 py-1 text-[11px] font-extrabold text-center text-white outline-none">
+                                            <span class="text-[9px] font-bold text-purple-300">${formatUnitLabel(set.comboBUnit || comboB.unit || ex.unit, false)}</span>
+                                            <input type="number" step="0.5" min="0" value="${set.comboBWeight !== undefined ? set.comboBWeight : (comboB.weight || 0)}" onfocus="reactivateIfSkipped(getCurrentExercises()[activeStationIndex])" onchange="updateComboSetBWeight(${sIdx}, this.value)" class="w-12 bg-black/50 border border-purple-400/30 rounded-lg px-1 py-1 text-[11px] font-black text-center text-purple-200 outline-none">
+                                            <span class="text-[9px] font-bold text-slate-400">KG</span>
+                                            <select onchange="updateComboSetBRir(${sIdx}, this.value)" aria-label="RIR segundo ejercicio" class="h-7 px-1.5 rounded-lg bg-black/60 border border-amber-400/35 text-[10px] font-black text-amber-300 outline-none">
+                                                ${(() => {
+                                                    const curBRir = String(set.comboBRir ?? comboB.rir ?? set.rir ?? '2');
+                                                    return ['0','1','2','3','4+'].map(opt => `<option value="${opt}" ${curBRir === opt ? 'selected' : ''}>RIR ${opt}</option>`).join('');
+                                                })()}
+                                            </select>
+                                        </div>
+                                    </div>
+                                ` : ''}
                             </div>
                             `;
                         }).join('')}
@@ -3344,6 +3608,7 @@
             const list = getCurrentExercises();
             const ex = list[activeStationIndex];
             if (!ex || !ex.sets[setIndex]) return;
+            reactivateIfSkipped(ex);
 
             const current = parseFloat(ex.sets[setIndex].weight) || 0;
             const nextVal = Math.max(0, Math.round((current + delta) * 10) / 10);
@@ -3378,6 +3643,7 @@
             const list = getCurrentExercises();
             const ex = list[activeStationIndex];
             if (!ex || !ex.sets[setIndex]) return;
+            reactivateIfSkipped(ex);
             ex.sets[setIndex].reps = val.trim() || ex.targetReps;
             saveState();
         }
@@ -3395,6 +3661,7 @@
             const list = getCurrentExercises();
             const ex = list[activeStationIndex];
             if (!ex || !ex.sets[setIndex]) return;
+            reactivateIfSkipped(ex);
             ex.sets[setIndex].comboBReps = val.trim() || (ex.comboSecondary && ex.comboSecondary.targetReps) || ex.targetReps;
             saveState();
         }
@@ -3403,9 +3670,19 @@
             const list = getCurrentExercises();
             const ex = list[activeStationIndex];
             if (!ex || !ex.sets[setIndex]) return;
+            reactivateIfSkipped(ex);
             const parsed = parseFloat(val);
             ex.sets[setIndex].comboBWeight = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
             saveState();
+        }
+
+        function updateComboSetBRir(setIndex, val) {
+            const list = getCurrentExercises();
+            const ex = list[activeStationIndex];
+            if (!ex || !ex.sets[setIndex]) return;
+            ex.sets[setIndex].comboBRir = val;
+            saveState();
+            renderAll();
         }
 
         function toggleSetCompleted(setIndex) {
@@ -3415,18 +3692,24 @@
 
             const setObj = ex.sets[setIndex];
             setObj.completed = !setObj.completed;
+            if (setObj.completed && ex.skipped) {
+                ex.skipped = false;
+            }
 
+            const prof = state.profiles[state.activeProfile];
             if (setObj.completed) {
+                startSessionClockIfNeeded(prof);
+
                 const todayStr = getTodayStr();
-                const prof = state.profiles[state.activeProfile];
                 const isCombo = isCombinedExercise(ex);
                 const comboB = isCombo ? ex.comboSecondary : null;
                 const bReps = isCombo ? (setObj.comboBReps || comboB.targetReps || ex.targetReps) : '';
                 const bWeight = isCombo ? (setObj.comboBWeight !== undefined ? setObj.comboBWeight : (comboB.weight || 0)) : 0;
                 const bUnit = isCombo ? normalizeUnit(setObj.comboBUnit || comboB.unit || ex.unit) : normalizeUnit(setObj.unit || ex.unit);
 
+                const bRir = isCombo ? (setObj.comboBRir || comboB.rir || setObj.rir || '2') : setObj.rir;
                 const recordedName = isCombo && comboB
-                    ? `${ex.name} + ${comboB.name} (${setObj.reps}${formatUnitLabel(setObj.unit || ex.unit, false)} / ${bReps}${formatUnitLabel(bUnit, false)} @ ${bWeight}kg)`
+                    ? `${ex.name} (${setObj.weight}kg × ${setObj.reps}${formatUnitLabel(setObj.unit || ex.unit, false)} · RIR ${setObj.rir}) + ${comboB.name} (${bWeight}kg × ${bReps}${formatUnitLabel(bUnit, false)} · RIR ${bRir})`
                     : ex.name;
 
                 prof.history.push({
@@ -3437,7 +3720,7 @@
                     weight: setObj.weight,
                     reps: setObj.reps,
                     unit: normalizeUnit(setObj.unit || ex.unit),
-                    rir: setObj.rir,
+                    rir: isCombo ? `${setObj.rir} / ${bRir}` : setObj.rir,
                     date: todayStr,
                     weightLocked: isCalendarDateLocked(prof, todayStr),
                     timestamp: Date.now()
@@ -3448,23 +3731,27 @@
                     activeSetIndex = nextUnchecked;
                 }
 
-                if (state.autoRest) {
+                if (shouldAutoRestForStation(ex)) {
                     startRestTimer(ex.restSeconds || 90);
                 }
+
+                finishSessionClockIfDayComplete(prof);
 
                 let allRoutineDoneNow = false;
                 if (prof && Array.isArray(prof.exercises)) {
                     let tot = 0, done = 0;
                     prof.exercises.forEach(e => {
                         tot += e.sets.length;
-                        done += e.sets.filter(s => s.completed).length;
+                        done += e.skipped ? e.sets.length : e.sets.filter(s => s.completed).length;
                     });
                     allRoutineDoneNow = tot > 0 && done === tot;
                 }
                 if (allRoutineDoneNow) {
                     showToast("DIA DE ENTRENAMIENTO COMPLETADO 👍🏻");
+                } else if (isCardioStation(ex)) {
+                    showToast(`✓ Serie registrada (Cardio sin auto-descanso)`);
                 } else if (isCombo && comboB) {
-                    showToast(`✓ Ronda ${setIndex + 1} (${ex.name} + ${comboB.name}) • Descanso ${ex.restSeconds || 90}s`);
+                    showToast(`✓ Ronda ${setIndex + 1} (${ex.name} + ${comboB.name})`);
                 } else {
                     showToast(`✓ S${setIndex + 1} guardada: ${setObj.weight}kg × ${setObj.reps} (RIR ${setObj.rir})`);
                 }
@@ -3499,6 +3786,7 @@
                 comboBReps: lastSet.comboBReps,
                 comboBUnit: lastSet.comboBUnit,
                 comboBWeight: lastSet.comboBWeight,
+                comboBRir: lastSet.comboBRir,
                 completed: false
             });
             saveState();
@@ -3702,6 +3990,7 @@
             document.getElementById('ex-combo-reps').value = '';
             document.getElementById('ex-combo-unit').value = 'reps';
             document.getElementById('ex-combo-weight').value = '0';
+            document.getElementById('ex-combo-rir').value = '2';
 
             if (exId) {
                 const ex = state.profiles[state.activeProfile].exercises.find(e => e.id === exId);
@@ -3726,6 +4015,7 @@
                     document.getElementById('ex-combo-reps').value = ex.comboSecondary.targetReps || ex.targetReps;
                     document.getElementById('ex-combo-unit').value = normalizeUnit(ex.comboSecondary.unit || ex.unit);
                     document.getElementById('ex-combo-weight').value = ex.comboSecondary.weight || 0;
+                    document.getElementById('ex-combo-rir').value = ex.comboSecondary.rir || (ex.sets && ex.sets[0] && ex.sets[0].comboBRir) || '2';
                 }
             } else {
                 document.getElementById('ex-modal-title').textContent = `Nueva Estación (${state.activeProfile})`;
@@ -4210,6 +4500,7 @@
             const comboBReps = document.getElementById('ex-combo-reps').value.trim();
             const comboBUnit = normalizeUnit(document.getElementById('ex-combo-unit').value);
             const comboBWeight = Math.max(0, parseFloat(document.getElementById('ex-combo-weight').value) || 0);
+            const comboBRir = document.getElementById('ex-combo-rir').value || '2';
 
             const category = document.getElementById('ex-category').value;
             const name = document.getElementById('ex-name').value.trim();
@@ -4234,7 +4525,8 @@
                     name: comboBName,
                     targetReps: comboBReps || targetReps,
                     unit: comboBUnit,
-                    weight: comboBWeight
+                    weight: comboBWeight,
+                    rir: comboBRir
                 }
                 : null;
 
@@ -4251,7 +4543,8 @@
                                 unit,
                                 comboBReps: isComboMode ? (oldEx.sets[i].comboBReps || (comboSecondary && comboSecondary.targetReps) || targetReps) : undefined,
                                 comboBUnit: isComboMode ? (oldEx.sets[i].comboBUnit || comboBUnit) : undefined,
-                                comboBWeight: isComboMode ? (oldEx.sets[i].comboBWeight !== undefined ? oldEx.sets[i].comboBWeight : comboBWeight) : undefined
+                                comboBWeight: isComboMode ? (oldEx.sets[i].comboBWeight !== undefined ? oldEx.sets[i].comboBWeight : comboBWeight) : undefined,
+                                comboBRir: isComboMode ? (oldEx.sets[i].comboBRir || comboBRir) : undefined
                             });
                         } else {
                             const lastW = oldEx.sets[oldEx.sets.length - 1]?.weight || 0;
@@ -4263,6 +4556,7 @@
                                 comboBReps: isComboMode ? ((comboSecondary && comboSecondary.targetReps) || targetReps) : undefined,
                                 comboBUnit: isComboMode ? comboBUnit : undefined,
                                 comboBWeight: isComboMode ? comboBWeight : undefined,
+                                comboBRir: isComboMode ? comboBRir : undefined,
                                 completed: false
                             });
                         }
@@ -4295,6 +4589,7 @@
                     comboBReps: isComboMode ? ((comboSecondary && comboSecondary.targetReps) || targetReps) : undefined,
                     comboBUnit: isComboMode ? comboBUnit : undefined,
                     comboBWeight: isComboMode ? comboBWeight : undefined,
+                    comboBRir: isComboMode ? comboBRir : undefined,
                     completed: false
                 }));
                 profileData.exercises.push({
@@ -4395,7 +4690,9 @@
                 () => {
                     const prof = state.profiles[state.activeProfile];
                     if (prof && Array.isArray(prof.exercises)) {
+                        prof.sessionClock = { startedAt: null, endedAt: null, elapsedSec: 0, date: getTodayStr() };
                         prof.exercises.forEach(ex => {
+                            ex.skipped = false;
                             ex.sets.forEach(s => { s.completed = false; });
                         });
                     }
@@ -4500,6 +4797,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             enforceAccessPermissions();
+            ensureSessionClockInterval();
             loadExerciseCatalog();
             syncExercisesIntoCatalog(state?.profiles?.[state?.activeProfile]?.exercises || []);
             checkDayRolloverLive();
@@ -4736,5 +5034,148 @@
             }
         });
     </script>
+
+    <!-- =====================================================================
+         BLOQUE 2: ANALÍTICA DE PROGRESO, VOLUMEN & MÚSCULOS
+         ===================================================================== -->
+    <div id="block2-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#181b22] border-t sm:border border-white/10 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+                <div>
+                    <h2 class="text-base font-black text-white flex items-center gap-2">
+                        <i class="ph-bold ph-chart-line-up text-limeaccent text-xl"></i>
+                        Bloque 2 — Progreso & Volumen (<span id="b2-modal-profile">Sofi</span>)
+                    </h2>
+                    <p class="text-[11px] text-slate-400">Tonelaje levantado, distribución muscular y evolución de ultimo peso</p>
+                </div>
+                <button onclick="closeBlock2Modal()" class="w-9 h-9 rounded-full bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="mt-3 grid grid-cols-3 gap-2 shrink-0">
+                <div class="bg-[#0f1115] border border-white/10 rounded-2xl p-2.5 text-center">
+                    <p class="text-[9px] font-black uppercase text-slate-400">Volumen Hoy</p>
+                    <p id="b2-today-tonnage" class="text-sm font-black text-limeaccent mt-0.5">0 kg</p>
+                </div>
+                <div class="bg-[#0f1115] border border-white/10 rounded-2xl p-2.5 text-center">
+                    <p class="text-[9px] font-black uppercase text-slate-400">Volumen Hist.</p>
+                    <p id="b2-total-tonnage" class="text-sm font-black text-white mt-0.5">0 kg</p>
+                </div>
+                <div class="bg-[#0f1115] border border-white/10 rounded-2xl p-2.5 text-center">
+                    <p class="text-[9px] font-black uppercase text-slate-400">Sesiones</p>
+                    <p id="b2-sessions-count" class="text-sm font-black text-sky-300 mt-0.5">0</p>
+                </div>
+            </div>
+
+            <div id="b2-content-scroll" class="mt-3.5 flex-1 overflow-y-auto space-y-3 pr-1"></div>
+        </div>
+    </div>
+
+    <script>
+        function openBlock2Modal() {
+            const prof = ensureUserProfileShape(state.profiles[state.activeProfile], state.activeProfile);
+            document.getElementById('b2-modal-profile').textContent = state.activeProfile;
+            renderBlock2Analytics(prof);
+            document.getElementById('block2-modal').classList.remove('hidden');
+        }
+
+        function closeBlock2Modal() {
+            document.getElementById('block2-modal').classList.add('hidden');
+        }
+
+        function computeRecordVolumeKg(rec) {
+            const w = parseFloat(rec.weight) || 0;
+            const u = normalizeUnit(rec.unit);
+            const repsNum = u === 'reps' ? (parseFloat(String(rec.reps || '0').replace(',', '.')) || 0) : 1;
+            return w * (repsNum > 0 ? repsNum : 1);
+        }
+
+        function renderBlock2Analytics(prof) {
+            const container = document.getElementById('b2-content-scroll');
+            if (!container || !prof) return;
+
+            const todayStr = getTodayStr();
+            const history = Array.isArray(prof.history) ? prof.history : [];
+            const todayRecs = history.filter(h => h.date === todayStr);
+
+            const todayTonnage = Math.round(todayRecs.reduce((sum, r) => sum + computeRecordVolumeKg(r), 0) * 10) / 10;
+            const totalTonnage = Math.round(history.reduce((sum, r) => sum + computeRecordVolumeKg(r), 0) * 10) / 10;
+            const uniqueDates = Array.from(new Set(history.map(h => h.date).filter(Boolean)));
+
+            document.getElementById('b2-today-tonnage').textContent = `${todayTonnage} kg`;
+            document.getElementById('b2-total-tonnage').textContent = `${totalTonnage} kg`;
+            document.getElementById('b2-sessions-count').textContent = String(uniqueDates.length);
+
+            const muscleCounts = {};
+            const allEx = [];
+            (prof.days || []).forEach(d => (d.exercises || []).forEach(e => allEx.push(e)));
+            const sourceList = allEx.length > 0 ? allEx : (prof.exercises || []);
+
+            sourceList.forEach(ex => {
+                const tags = parseMuscleTags(ex.muscle, ex.muscleGroups);
+                const weightFactor = (ex.sets && ex.sets.length) ? ex.sets.length : 1;
+                (tags.length > 0 ? tags : ['General']).forEach(mg => {
+                    muscleCounts[mg] = (muscleCounts[mg] || 0) + weightFactor;
+                });
+            });
+
+            const sortedMuscles = Object.entries(muscleCounts).sort((a, b) => b[1] - a[1]);
+            const maxMuscleVal = sortedMuscles.length > 0 ? sortedMuscles[0][1] : 1;
+
+            const lastByEx = {};
+            [...history].sort((a, b) => b.timestamp - a.timestamp).forEach(rec => {
+                const key = rec.exerciseId || rec.exerciseName;
+                if (!lastByEx[key]) {
+                    lastByEx[key] = rec;
+                }
+            });
+            const lastEntries = Object.values(lastByEx).slice(0, 10);
+
+            container.innerHTML = `
+                <div class="bg-[#0f1115] border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-purple-300">Distribución muscular (series planificadas)</span>
+                        <span class="text-[10px] font-bold text-slate-400">${sortedMuscles.length} grupos</span>
+                    </div>
+                    ${sortedMuscles.length === 0 ? `
+                        <p class="text-xs text-slate-500">Agregá estaciones para ver el balance muscular.</p>
+                    ` : sortedMuscles.map(([mg, val]) => {
+                        const pct = Math.max(8, Math.round((val / maxMuscleVal) * 100));
+                        return `
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-[11px] font-bold">
+                                    <span class="text-white">${escapeHtml(mg)}</span>
+                                    <span class="text-purple-200">${val} series</span>
+                                </div>
+                                <div class="w-full h-2 bg-[#181b22] rounded-full overflow-hidden">
+                                    <div class="h-full bg-purple-400 rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="bg-[#0f1115] border border-white/10 rounded-2xl p-3.5 space-y-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-limeaccent">ultimo peso y RIR por ejercicio</span>
+                    ${lastEntries.length === 0 ? `
+                        <p class="text-xs text-slate-500">Todavía no hay registros en el historial.</p>
+                    ` : lastEntries.map(rec => `
+                        <div class="bg-[#181b22] border border-white/5 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-extrabold text-white truncate">${escapeHtml(rec.exerciseName)}</p>
+                                <p class="text-[10px] text-slate-400">${escapeHtml(rec.date || '')}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <p class="text-xs font-black text-limeaccent">${rec.weight} kg × ${escapeHtml(rec.reps)}</p>
+                                <p class="text-[10px] font-bold text-amber-300">RIR ${escapeHtml(rec.rir)}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+    </script>
+
 </body>
 </html>
